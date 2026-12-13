@@ -1,5 +1,5 @@
 [build]
-  command = "python3 wellio-designers/build.py && mkdir -p dist && cp Wellio.html dist/index.html"
+  command = "python3 build_web.py"
   publish = "dist"
 
 [[headers]]
