@@ -38,7 +38,7 @@ assets(home, out / 'assets')
 assets(portal, catalog / 'assets')
 data = json.loads(read(portal / 'catalog.json'))
 data.update(user={'id':'demo','name':'Дизайнер · демодоступ'},demoPrices=True)
-write(out / 'demo.js', 'window.preview='+json.dumps(data,ensure_ascii=False)+""";
+demo_logic=""";
 if (!location.pathname.startsWith('/admin')) {
   try {
     const saved=JSON.parse(localStorage.getItem('wellio-manager-conditions-v1')||'{}');
@@ -52,19 +52,24 @@ function followLink(){
 window.addEventListener('hashchange',followLink);
 window.addEventListener('pageshow',e=>{if(e.persisted)location.reload()});
 followLink();
-""")
+"""
+write(out / 'demo.js', 'window.preview='+json.dumps(data,ensure_ascii=False)+demo_logic)
 copyfile(portal / 'pricing.js',out/'pricing.js')
 scripts='<script src="/pricing.js"></script><script src="/demo.js"></script>'
 landing=read(home / 'index.html').replace('../Wellio-Admin.html#designer','/catalog/').replace('../Wellio-Admin.html#admin','/admin/')
-write(out/'index.html',landing.replace('<script defer src="app.js"></script>',scripts+'<script defer src="app.js"></script>'))
-copyfile(home/'style.css',out/'style.css')
-write(out/'app.js',read(home/'app.js')+"""
+# Keep the landing text, navigation and calculator independent of media loading.
+example = next(p for p in data['products'] if p['id']=='WDH10349GX')
+sample = {k: example[k] for k in ('id','retail','price','reward')}
+landing_script=read(portal/'pricing.js')+'\nwindow.preview='+json.dumps({'products':[sample]})+demo_logic+read(home/'app.js')+"""
 const example=window.preview.products.find(p=>p.id==='WDH10349GX');
 if(example){
   Object.assign(demo,{retail:example.retail,client:example.price,fee:example.reward});
   calculate(0);
 }
-""")
+"""
+landing=landing.replace('<link rel="stylesheet" href="style.css">','<style>'+read(home/'style.css')+'</style>')
+landing=landing.replace('<script defer src="app.js"></script>','')
+write(out/'index.html',landing.replace('</body>','<script>'+landing_script+'</script></body>'))
 back='<a class="landing-return" href="/">← Партнёрская программа Wellio</a>'
 for target, page, code in [(catalog,'index.html','app.js'), (admin,'admin.html','admin.js')]:
     html=read(portal/page).replace('<body>','<body>'+back)
