@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Скидки и вознаграждения · Wellio B2B</title>
+  <link rel="icon" href="assets/favicon.svg">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+<header><div class="wrap topbar">
+  <div class="brand"><img src="assets/wellio.svg" alt="Wellio"><span>B2B</span></div>
+  <span class="division">Управление каталогом</span>
+  <div class="toplinks" hidden>
+    <button id="preview"><svg viewBox="0 0 24 24"><path d="M2 12Q12 -3 22 12Q12 27 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>Вид дизайнера</button>
+    <button id="history"><svg viewBox="0 0 24 24"><path d="M3 4v6h6M3 10a9 9 0 1 1 2 8M12 7v5l3 2"/></svg>История</button>
+    <button id="logout" hidden>Выйти</button>
+  </div>
+</div></header>
+<div id="gate" class="wrap empty">Открываем панель управления…</div>
+<main class="wrap" hidden>
+  <div class="intro">
+    <h1>Скидки и вознаграждения</h1>
+    <div id="badge" class="tag"></div>
+  </div>
+  <p class="hint">Скидка — от розничной цены. Вознаграждение — от цены для клиента. Суммы округляются до рубля за единицу техники.</p>
+  <div class="toolbar">
+    <label class="search"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7.5"/><path d="M16 16l5 5"/></svg><input id="query" type="search" placeholder="Поиск по названию или модели" aria-label="Поиск по названию или модели"></label>
+    <select id="category" aria-label="Категория"><option value="">Все категории</option></select>
+    <button class="secondary" id="bulk"><svg viewBox="0 0 24 24"><path d="M4 5h16M4 12h10M4 19h8m3-2 2 2 5-6"/></svg>Изменить группу</button>
+  </div>
+  <section id="sheet" aria-label="Условия для товаров">
+    <div class="tablehead layout">
+      <input type="checkbox" id="all" aria-label="Выбрать все показанные товары">
+      <span>Товар <span id="number"></span></span><span>Розница</span><span>Скидка клиенту</span><span>Цена для клиента</span><span>Дизайнеру</span><span>К выплате</span>
+    </div>
+    <div id="rows"></div>
+    <div id="noresult" class="empty" hidden><h2>Нет подходящих товаров</h2><button class="link" id="clear">Сбросить фильтры</button></div>
+  </section>
+  <footer>
+    <div class="wrap savebar">
+      <div id="message" role="status"></div>
+      <button id="cancel" class="secondary" disabled>Отменить</button>
+      <button id="save" class="primary" disabled>Сохранить изменения</button>
+    </div>
+  </footer>
+</main>
+<dialog id="dialog" aria-labelledby="dialogTitle"></dialog>
+<script src="pricing.js"></script>
+<script src="admin.js"></script>
+</body></html>

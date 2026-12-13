@@ -1,0 +1,13 @@
+# Локальные данные и настройки
+data/
+*.sqlite*
+*.db
+.env
+.env.*
+*.log
+node_modules/
+__pycache__/
+*.pyc
+*.zip
+.DS_Store
+Thumbs.db

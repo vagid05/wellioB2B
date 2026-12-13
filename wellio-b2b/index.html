@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="robots" content="noindex">
+  <title>Wellio B2B · Каталог техники</title>
+  <link rel="icon" href="assets/favicon.svg">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<svg class="defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <symbol id="heart" viewBox="0 0 24 24"><path d="M12 21 3.9 13A5.9 5.9 0 1 1 12 4.7 5.9 5.9 0 1 1 20.1 13Z"/></symbol>
+  <symbol id="bag" viewBox="0 0 24 24"><path d="M4 7h16l1 14H3L4 7Z"/><path d="M8 9V6a4 4 0 0 1 8 0v3"/></symbol>
+  <symbol id="user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 7 0 1 1 16 0"/></symbol>
+  <symbol id="search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7.5"/><path d="M16 16l5 5"/></symbol>
+  <symbol id="plus" viewBox="0 0 24 24"><path d="M4 12h16M12 4v16"/></symbol>
+  <symbol id="minus" viewBox="0 0 24 24"><path d="M4 12h16"/></symbol>
+  <symbol id="close" viewBox="0 0 24 24"><path d="M5 5l14 14M5 19 19 5"/></symbol>
+  <symbol id="arrow" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></symbol>
+  <symbol id="sort-icon" viewBox="0 0 24 24"><path d="M7 20V4m-4 4 4-4 4 4m6-4v16m-4-4 4 4 4-4"/></symbol>
+  <symbol id="grid" viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></symbol>
+  <symbol id="filter" viewBox="0 0 24 24"><path d="M3 7h4m4 0h10M3 17h10m4 0h4"/><circle cx="9" cy="7" r="2"/><circle cx="15" cy="17" r="2"/></symbol>
+  <symbol id="coins" viewBox="0 0 24 24"><ellipse cx="9" cy="6" rx="7" ry="3"/><path d="M2 6v10c0 1.5 3 3 7 3M2 11q2 3 7 3m7-8v2"/><circle cx="16" cy="16" r="6"/></symbol>
+  <symbol id="wash" viewBox="0 0 24 24"><rect x="4" y="2" width="16" height="20" rx="2"/><circle cx="12" cy="14" r="5"/><path d="M7 5.5h3m6 0h.5M8 14q2-2 4 0t4 0"/></symbol>
+  <symbol id="dryer" viewBox="0 0 24 24"><rect x="4" y="2" width="16" height="20" rx="2"/><circle cx="12" cy="14" r="5"/><path d="M7 5.5h3m6 0h.5M11 12l3 2-3 2z"/></symbol>
+  <symbol id="dish" viewBox="0 0 24 24"><rect x="3" y="2" width="18" height="20" rx="2"/><path d="M3 8h18M7 5h2m7 0h1M7 17h10M8 14l-1-3m5 3-1-3m5 3-1-3"/></symbol>
+  <symbol id="oven" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="18" rx="2"/><path d="M2 9h20M6 6h.1M18 6h.1M10 6h4M6 12h12v6H6z"/></symbol>
+  <symbol id="hob" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="18" rx="2"/><circle cx="8" cy="8.5" r="2.6"/><circle cx="16" cy="8.5" r="1.7"/><circle cx="8" cy="16" r="1.7"/><circle cx="16" cy="16" r="2.6"/></symbol>
+  <symbol id="fridge" viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M5 14h14M8 10v1.5m0 5V18"/></symbol>
+  <symbol id="mini" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M5 8h10v8H5zM18.5 9h.1m-.1 3h.1m-.1 3h.1"/></symbol>
+  <symbol id="hood" viewBox="0 0 24 24"><path d="M9 2v7l-6 5v3h18v-3l-6-5V2M3 14h18M7 20v1m5-1v1m5-1v1"/></symbol>
+</svg>
+<header><div class="wrap bar">
+  <button class="brand" data-page="catalog" aria-label="Wellio B2B — в каталог"><img src="assets/wellio.svg" alt="Wellio"><span>B2B</span></button>
+  <nav>
+    <button data-page="catalog">Каталог</button>
+    <button data-page="favorites">Избранное <span id="favnum"></span></button>
+    <button data-page="orders" class="private">Заказы</button>
+  </nav>
+  <div class="actions">
+    <button id="mode" role="switch" aria-checked="false"><span></span>Для клиента</button>
+    <button class="primary" data-action="project" id="project"><svg><use href="#bag"/></svg>Проект <b id="total">0</b></button>
+    <button class="round private" data-action="account" aria-label="Личный кабинет"><svg><use href="#user"/></svg></button>
+  </div>
+</div></header>
+<main class="wrap" hidden>
+  <div class="title"><h1 id="heading">Каталог техники</h1><span id="count"></span><span id="demo"></span></div>
+  <section id="catalog">
+    <aside id="filters">
+      <div class="subhead"><h2>Категории</h2><button class="mobile" data-action="filters" aria-label="Закрыть фильтры"><svg><use href="#close"/></svg></button></div>
+      <div id="categories"></div>
+      <div class="cost"><h2>Цена для клиента, ₽</h2><div class="range">
+        <input id="min" type="number" min="0" placeholder="От" aria-label="Цена от">
+        <input id="max" type="number" min="0" placeholder="До" aria-label="Цена до">
+      </div></div>
+      <button class="link" data-action="reset" id="reset">Сбросить фильтры</button>
+      <button class="primary mobile" data-action="filters" id="apply">Показать</button>
+    </aside>
+    <div id="results">
+      <div class="tools">
+        <label class="search"><svg><use href="#search"/></svg><input id="query" type="search" aria-label="Поиск по каталогу" placeholder="Поиск по названию или модели"></label>
+        <button class="mobile filterbtn" data-action="filters"><svg><use href="#filter"/></svg>Фильтры</button>
+        <label class="sort"><svg><use href="#sort-icon"/></svg><select id="sort" aria-label="Сортировка">
+          <option value="default">По умолчанию</option><option value="low">Сначала дешевле</option><option value="high">Сначала дороже</option><option value="reward">По вознаграждению</option>
+        </select></label>
+      </div>
+      <div class="cards" id="cards"></div>
+    </div>
+  </section>
+  <section id="orders" hidden></section>
+</main>
+<section id="gate" class="wrap empty">Открываем каталог…</section>
+<dialog id="modal"></dialog>
+<div id="toast" role="status"></div>
+<div id="print"></div>
+<script src="app.js"></script>
+</body></html>
