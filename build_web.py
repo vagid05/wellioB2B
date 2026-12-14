@@ -1,8 +1,15 @@
 """Build only the public, browser-local Wellio demo for static hosting."""
+import argparse
 import json
 from pathlib import Path
 from shutil import copyfile
-from PIL import Image
+
+parser = argparse.ArgumentParser(description=__doc__)
+parser.add_argument('--original-assets', action='store_true',
+                    help='Copy the original WebP files without requiring Pillow.')
+args = parser.parse_args()
+if not args.original_assets:
+    from PIL import Image
 
 root = Path(__file__).resolve().parent
 portal = root / 'wellio-b2b'
@@ -22,7 +29,9 @@ def write(file, text):
 def assets(source, dest):
     dest.mkdir(exist_ok=True)
     for file in (source / 'assets').iterdir():
-        if file.suffix in ('.woff2', '.txt', '.svg', '.mp4'):
+        if file.suffix in ('.woff2', '.txt', '.svg', '.mp4') or (
+            args.original_assets and file.suffix == '.webp'
+        ):
             copyfile(file, dest / file.name)
         elif file.suffix == '.webp':
             # Small first-load images for mobile connections.
@@ -37,6 +46,8 @@ def assets(source, dest):
 assets(home, out / 'assets')
 assets(portal, catalog / 'assets')
 data = json.loads(read(portal / 'catalog.json'))
+if data.get('demoPrices') is not True:
+    raise ValueError('Public build requires demoPrices=true in catalog.json')
 data.update(user={'id':'demo','name':'Дизайнер · демодоступ'},demoPrices=True)
 demo_logic=""";
 if (!location.pathname.startsWith('/admin')) {

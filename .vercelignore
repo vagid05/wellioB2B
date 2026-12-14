@@ -1,0 +1,11 @@
+.vercel/
+dist/
+*.zip
+*.sqlite*
+*.db
+.env*
+**/data/
+Wellio*.html
+wellio-b2b/server.mjs
+wellio-designers/build.py
+**/__pycache__/
